@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalEdge – Invest Across Borders Seamlessly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    :root {
+        --dark: #0a0e27;
+        --navy: #1a1f3a;
+        --gold: #d4a574;
+        --accent: #5b9cf3;
+        --accent-warm: #f39c5b;
+        --white: #fafbfc;
+        --muted: #8b94b0;
+        --border: #2a2f48;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background: linear-gradient(135deg, var(--dark) 0%, #0f1430 50%, #1a1f3a 100%);
+        color: var(--white);
+        line-height: 1.6;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* Subtle animated background */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            radial-gradient(circle at 10% 20%, rgba(91, 156, 243, 0.08) 0%, transparent 50%),
+            radial-gradient(circle at 90% 80%, rgba(212, 165, 116, 0.06) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 32px;
+    }
+
+    /* Header */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 40px 0;
+        border-bottom: 1px solid var(--border);
+        animation: slideDown 0.8s ease-out;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .logo {
+        font-family: 'Crimson Text', serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: var(--gold);
+    }
+
+    nav {
+        display: flex;
+        gap: 48px;
+        align-items: center;
+    }
+
+    nav a {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    nav a::after {
+        content: '';
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--gold);
+        transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+        color: var(--gold);
+    }
+
+    nav a:hover::after {
+        width: 100%;
+    }
+
+    .cta-nav {
+        padding: 10px 20px;
+        border: 1px solid var(--gold);
+        color: var(--gold);
+        border-radius: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: transparent;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .cta-nav:hover {
+        background: var(--gold);
+        color: var(--dark);
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 120px 0 100px;
+        text-align: center;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .hero h1 {
+        font-family: 'Crimson Text', serif;
+        font-size: clamp(52px, 6vw, 76px);
+        line-height: 1.15;
+        margin-bottom: 28px;
+        font-weight: 700;
+        color: var(--white);
+    }
+
+    .hero h1 .highlight {
+        color: var(--gold);
+    }
+
+    .hero p {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 650px;
+        margin: 0 auto 48px;
+        line-height: 1.8;
+        font-weight: 400;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .btn-primary {
+        padding: 14px 36px;
+        background: var(--gold);
+        color: var(--dark);
+        border: none;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'DM Sans', sans-serif;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(212, 165, 116, 0.3);
+    }
+
+    .btn-secondary {
+        padding: 14px 36px;
+        background: transparent;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'DM Sans', sans-serif;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(212, 165, 116, 0.1);
+        transform: translateY(-2px);
+    }
+
+    /* Value Prop Section */
+    .value-prop {
+        padding: 100px 0;
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+    }
+
+    .value-left h2 {
+        font-family: 'Crimson Text', serif;
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 24px;
+        color: var(--white);
+    }
+
+    .value-left h2 span {
+        color: var(--gold);
+    }
+
+    .value-left p {
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 32px;
+    }
+
+    .value-list {
+        list-style: none;
+    }
+
+    .value-list li {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 20px;
+        align-items: flex-start;
+    }
+
+    .value-list li::before {
+        content: '→';
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 18px;
+        min-width: 20px;
+    }
+
+    .value-list li span {
+        color: var(--muted);
+        font-size: 15px;
+    }
+
+    .value-right {
+        position: relative;
+        height: 400px;
+        background: linear-gradient(135deg, rgba(91, 156, 243, 0.1) 0%, rgba(212, 165, 116, 0.05) 100%);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .value-right::before {
+        content: '';
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(91, 156, 243, 0.3) 0%, transparent 70%);
+        border-radius: 50%;
+        top: -50px;
+        right: -50px;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .value-right::after {
+        content: '';
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(circle, rgba(212, 165, 116, 0.2) 0%, transparent 70%);
+        border-radius: 50%;
+        bottom: -30px;
+        left: -30px;
+        animation: float 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(30px); }
+    }
+
+    .value-visual {
+        font-size: 120px;
+        z-index: 3;
+        position: relative;
+    }
+
+    /* Features Section */
+    .features {
+        padding: 100px 0;
+        border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 80px;
+    }
+
+    .section-header h2 {
+        font-family: 'Crimson Text', serif;
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .section-header p {
+        color: var(--muted);
+        font-size: 16px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+    }
+
+    .feature-card {
+        padding: 40px 32px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: rgba(26, 31, 58, 0.4);
+        backdrop-filter: blur(8px);
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.8s ease-out both;
+    }
+
+    .feature-card:nth-child(1) { animation-delay: 0.1s; }
+    .feature-card:nth-child(2) { animation-delay: 0.2s; }
+    .feature-card:nth-child(3) { animation-delay: 0.3s; }
+
+    .feature-card:hover {
+        border-color: var(--gold);
+        background: rgba(212, 165, 116, 0.05);
+        transform: translateY(-8px);
+    }
+
+    .feature-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+        display: block;
+    }
+
+    .feature-card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--white);
+    }
+
+    .feature-card p {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+    /* Numbers Section */
+    .numbers {
+        padding: 80px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 60px;
+        text-align: center;
+    }
+
+    .number-item h3 {
+        font-family: 'Crimson Text', serif;
+        font-size: 52px;
+        color: var(--gold);
+        margin-bottom: 8px;
+    }
+
+    .number-item p {
+        color: var(--muted);
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* CTA Section */
+    .cta-final {
+        padding: 100px 0;
+        text-align: center;
+    }
+
+    .cta-final h2 {
+        font-family: 'Crimson Text', serif;
+        font-size: 48px;
+        margin-bottom: 24px;
+        font-weight: 700;
+    }
+
+    .cta-final p {
+        color: var(--muted);
+        font-size: 16px;
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .waitlist-form {
+        max-width: 500px;
+        margin: 0 auto;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .typeform-embed-container {
+        width: 100%;
+        min-height: 500px;
+    }
+
+    #typeform-full {
+        display: block;
+    }
+
+    /* Footer */
+    footer {
+        padding: 60px 0 40px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        margin-bottom: 32px;
+    }
+
+    .footer-links a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+        color: var(--gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .container {
+            padding: 0 20px;
+        }
+
+        header {
+            flex-direction: column;
+            gap: 20px;
+            padding: 24px 0;
+        }
+
+        nav {
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero {
+            padding: 80px 0 60px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+        }
+
+        .hero p {
+            font-size: 16px;
+        }
+
+        .value-prop {
+            grid-template-columns: 1fr;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        .value-left h2 {
+            font-size: 36px;
+        }
+
+        .value-right {
+            height: 300px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .numbers {
+            grid-template-columns: 1fr;
+            gap: 32px;
+            padding: 60px 0;
+        }
+
+        .cta-final h2 {
+            font-size: 36px;
+        }
+
+        .waitlist-form {
+            flex-direction: column;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">GLOBALEDGE</div>
+            <nav>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <button class="cta-nav">Join Waitlist</button>
+            </nav>
+        </header>
+
+```
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Invest in <span class="highlight">Two Continents,</span> One Platform</h1>
+        <p>The first investing app built for Indian expats. Access US equities and Indian markets—seamlessly. No more switching between apps. No more complexity.</p>
+        <div class="hero-cta">
+            <button class="btn-primary">Join the Waitlist</button>
+            <button class="btn-secondary">Learn More</button>
+        </div>
+    </section>
+
+    <!-- Value Prop -->
+    <section class="value-prop">
+        <div class="value-left">
+            <h2>Built for Your <span>Financial Reality</span></h2>
+            <p>You live between two worlds. Your money does too. GlobalEdge eliminates the friction of managing investments across borders.</p>
+            <ul class="value-list">
+                <li><span>Invest in NSE, BSE, and US equities from one app</span></li>
+                <li><span>Real-time INR/USD conversion with transparent pricing</span></li>
+                <li><span>Automated tax compliance for NRI status</span></li>
+                <li><span>No hidden fees. No surprises.</span></li>
+            </ul>
+        </div>
+        <div class="value-right">
+            <div class="value-visual">🌐</div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Everything You Need</h2>
+            <p>Designed specifically for Indian expats who think globally and invest locally.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <h3>Unified Dashboard</h3>
+                <p>See all your US and India investments in one place. Real-time prices, portfolio performance, and insights across both markets.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💱</span>
+                <h3>Smart Currency Handling</h3>
+                <p>Transfer between INR and USD instantly. Fair exchange rates using Wise-powered pricing. Know exactly what you'll pay.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎯</span>
+                <h3>NRI-Compliant Accounts</h3>
+                <p>Automatic NRE/NRO account setup. Compliance built in. File taxes confidently with forms and documentation ready to go.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="numbers">
+        <div class="number-item">
+            <h3>$1.4T</h3>
+            <p>Indian Diaspora Wealth</p>
+        </div>
+        <div class="number-item">
+            <h3>4M+</h3>
+            <p>Indian Tech Professionals in USA</p>
+        </div>
+        <div class="number-item">
+            <h3>1</h3>
+            <p>Platform for Both Markets</p>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-final" id="contact">
+        <h2>Ready to Simplify Cross-Border Investing?</h2>
+        <p>Be among the first to invest across borders the way it should be. Join our waitlist and get early access.</p>
+        <div class="waitlist-form">
+            <iframe id="typeform-full" width="100%" height="500" frameborder="0" allow="camera; microphone; autoplay; encrypted-media;" src="https://form.typeform.com/to/MU6QBCan"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+        </div>
+        <p>&copy; 2025 GlobalEdge. All rights reserved.</p>
+    </footer>
+</div>
+
+<script>
+    // Smooth navigation
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', e => {
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // CTA buttons - scroll to form
+    document.querySelectorAll('.btn-primary, .cta-nav').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelector('#contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+```
+
+</body>
+</html>
